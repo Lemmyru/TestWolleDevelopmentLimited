@@ -1,0 +1,102 @@
+@use "../utils/variables" as *;
+
+.home-roulette {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.home-roulette__viewport {
+  position: relative;
+  width: 100%;
+  padding-block: 16px;
+  overflow: hidden;
+}
+
+.home-roulette__focus {
+  position: absolute;
+  inset: 16px auto 16px 50%;
+  width: 96px;
+  border: 2px solid #ff0633;
+  border-radius: 8px;
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.home-roulette__focus::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 0;
+  border-bottom: 18px solid #ff0633;
+  transform: translateX(-50%);
+}
+
+.home-roulette__track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  transition: transform 600ms ease-out;
+  will-change: transform;
+}
+
+.home-roulette__track.is-spinning {
+  transition: transform 2200ms cubic-bezier(0.2, 0.85, 0.18, 1);
+}
+
+.home-roulette__card {
+  width: 96px;
+  height: 166px;
+  flex: 0 0 96px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.home-roulette__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-roulette__button {
+  margin-top: 16px;
+  width: 100%;
+  max-width: 527px;
+  color: #1d2026;
+  font-family: 'Alumni Sans', 'Arial Narrow', Arial, sans-serif;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 600;
+  background: #fdfdfd;
+}
+
+@media (max-width: 1023px) {
+  .home-roulette__viewport {
+    width: 100%;
+  }
+
+  .home-roulette__button {
+    max-width: 100%;
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 479px) {
+  .home-roulette__viewport {
+    width: 100%;
+  }
+
+  .home-roulette__button {
+    min-height: 44px;
+    font-size: 18px;
+  }
+}

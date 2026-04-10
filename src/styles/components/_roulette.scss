@@ -1,0 +1,189 @@
+@use "../utils/variables" as *;
+
+.roulette {
+  margin-top: 10px;
+}
+
+.roulette__window {
+  position: relative;
+  overflow: hidden;
+  width: 528px;
+  height: 18px;
+  background: $color-panel-bg-alt;
+}
+
+.roulette__pointer {
+  position: absolute;
+  inset: 0;
+  border-top: 4px solid $color-accent-strong;
+  border-bottom: 4px solid $color-accent-strong;
+  pointer-events: none;
+}
+
+.roulette__track {
+  display: flex;
+  width: max-content;
+  transition: transform 600ms ease-out;
+}
+
+.roulette__track.is-spinning {
+  transition: transform 4200ms cubic-bezier(0.12, 0.84, 0.16, 1);
+}
+
+.reward-card {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 18px;
+  color: $color-white;
+  border-right: 1px solid $color-border;
+}
+
+.reward-card strong,
+.reward-card__badge,
+.reward-card span,
+.reward-card small {
+  display: none;
+}
+
+.roulette__footer {
+  margin-top: 8px;
+}
+
+.roulette__caption {
+  width: 528px;
+  margin-top: 10px;
+  font-size: 20pt;
+}
+
+.wheel-pagination {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 528px;
+  height: 60px;
+  margin-top: 10px;
+  position: relative;
+}
+
+.wheel-pagination__track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(100% + 10px);
+  height: 18px;
+  transform: translateY(-50%);
+  background: #ff0633;
+}
+
+.wheel-pagination span {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 70.86px;
+  height: 44px;
+  font-size: 44px;
+  line-height: 44px;
+  flex: 0 0 70.86px;
+}
+
+.wheel-pagination span.is-accent {
+  color: $color-blue;
+}
+
+.wheel-pagination__item--first {
+  margin-left: 3px;
+}
+
+.wheel-pagination__final-image {
+  display: block;
+  width: 92px;
+  height: 58px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  transform: translateX(-4px);
+  transform-origin: center;
+}
+
+@media (max-width: 1023px) {
+  .wheel-pagination {
+    width: 100%;
+    max-width: 100%;
+    gap: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .wheel-pagination__track {
+    width: 100%;
+  }
+
+  .wheel-pagination span {
+    width: auto;
+    min-width: 0;
+    flex: 1 1 0;
+    font-size: 34px;
+    line-height: 40px;
+    overflow: hidden;
+  }
+
+  .wheel-pagination__final-image {
+    width: 100%;
+    max-width: 72px;
+    height: auto;
+    max-height: 46px;
+    transform: none;
+  }
+
+  .roulette__window,
+  .roulette__caption {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .wheel-pagination {
+    height: 52px;
+  }
+
+  .wheel-pagination span {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .wheel-pagination__final-image {
+    max-width: 60px;
+    max-height: 38px;
+  }
+}
+
+@media (max-width: 479px) {
+  .wheel-controls,
+  .wheel-pagination,
+  .roulette__window,
+  .roulette__caption {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .wheel-pagination {
+    height: 44px;
+  }
+
+  .wheel-pagination__track {
+    height: 14px;
+  }
+
+  .wheel-pagination span {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .wheel-pagination__final-image {
+    max-width: 48px;
+    max-height: 30px;
+  }
+}

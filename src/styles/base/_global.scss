@@ -1,0 +1,14 @@
+@use "../utils/variables" as *;
+
+:root {
+  color-scheme: dark;
+  font-family: $font-ui;
+  color: $color-text;
+  background: $color-page-bg;
+}
+
+body {
+  min-width: 320px;
+  background: $color-page-bg;
+  overflow-x: hidden;
+}

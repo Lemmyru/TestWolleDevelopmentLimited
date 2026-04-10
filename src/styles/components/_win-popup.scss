@@ -1,0 +1,233 @@
+@use "../utils/variables" as *;
+
+.win-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.win-popup__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.win-popup__card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 360px);
+  padding: 24px;
+  text-align: center;
+  border: 1px solid $color-border;
+  background: #22242b;
+}
+
+.win-popup__card--home {
+  width: min(100%, 520px);
+  padding: 28px 24px 24px;
+  border-radius: 12px;
+  background: #1e2025;
+}
+
+.win-popup__close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #fdfdfd;
+  font-size: 24px;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.win-popup__result {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  margin-top: 16px;
+}
+
+.win-popup__result--framed {
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.win-popup__image {
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+}
+
+.win-popup__card--home .win-popup__title {
+  margin: 0;
+  color: #fdfdfd;
+  font-family: 'Alumni Sans', 'Arial Narrow', Arial, sans-serif;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.2px;
+}
+
+.win-popup__side-label {
+  color: #fdfdfd;
+  font-family: 'Alumni Sans', 'Arial Narrow', Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.win-popup__side-label--left {
+  text-align: right;
+}
+
+.win-popup__side-label--right {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  text-align: left;
+}
+
+.win-popup__percent {
+  font-family: 'SF Pro Text', 'SF Pro Display', 'Segoe UI', Arial, sans-serif;
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.win-popup__hint {
+  margin: 8px 0 20px;
+  color: #fdfdfd;
+  font-family: 'Alumni Sans', 'Arial Narrow', Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.2px;
+}
+
+.win-popup__action {
+  width: 428px;
+  max-width: 100%;
+  min-height: 48px;
+  border-radius: 40px;
+  color: #fdfdfd;
+  font-family: 'Alumni Sans', 'Arial Narrow', Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  background: #ff0633;
+}
+
+@media (max-width: 767px) {
+  .win-popup__card--home {
+    width: min(100%, 460px);
+    padding: 24px 20px 20px;
+  }
+
+  .win-popup__card--home .win-popup__title {
+    font-size: 36px;
+  }
+
+  .win-popup__result--framed {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+  }
+
+  .win-popup__side-label--left,
+  .win-popup__side-label--right {
+    text-align: center;
+  }
+
+  .win-popup__hint {
+    font-size: 22px;
+  }
+
+  .win-popup__action {
+    width: 100%;
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 479px) {
+  .win-popup {
+    padding: 12px;
+  }
+
+  .win-popup__card--home {
+    padding: 20px 14px 16px;
+  }
+
+  .win-popup__card--home .win-popup__title {
+    font-size: 30px;
+  }
+
+  .win-popup__side-label {
+    font-size: 26px;
+  }
+
+  .win-popup__image {
+    width: 150px;
+  }
+
+  .win-popup__hint {
+    font-size: 18px;
+  }
+
+  .win-popup__action {
+    min-height: 44px;
+    font-size: 24px;
+  }
+}
+
+.win-popup__card h3 {
+  font-size: 2rem;
+}
+
+.win-popup__text {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.win-popup__badge {
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid currentColor;
+}
+
+.win-popup__badge--cyan {
+  color: #60d8ff;
+}
+
+.win-popup__badge--blue {
+  color: #7ba0ff;
+}
+
+.win-popup__badge--green {
+  color: #62d1a2;
+}
+
+.win-popup__badge--orange {
+  color: #ffbc59;
+}
+
+.win-popup__badge--red {
+  color: #ff617d;
+}
+
+.win-popup__badge--violet {
+  color: #c19cff;
+}

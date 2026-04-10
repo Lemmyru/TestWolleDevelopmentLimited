@@ -1,0 +1,117 @@
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+.task-card {
+  width: $task-card-width;
+  height: $task-card-height;
+  padding: 10px 10px 24px 24px;
+  border: 1px solid #2e3139;
+  border-radius: 8px;
+  background: $color-page-bg;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.task-card__badge,
+.landing-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 24px;
+  padding: 0;
+  margin-bottom: 6px;
+  color: #202329;
+  font-family: 'Alumni Sans', 'Arial Narrow', Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  background: #fdfdfd;
+}
+
+.task-card h3 {
+  font-family: 'Alumni Sans', 'Arial Narrow', Arial, sans-serif;
+  font-size: 32px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: 0.2px;
+}
+
+.task-card p {
+  font-family: 'Alumni Sans', 'Arial Narrow', Arial, sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.2px;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 480px) and (max-width: 820px) {
+  .task-card {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 120px;
+    padding: 8px 10px 14px 14px;
+  }
+
+  .task-card h3 {
+    font-size: 24px;
+    line-height: 24px;
+  }
+
+  .task-card p {
+    font-size: 16px;
+    line-height: 16px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .task-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 820px) {
+  .task-card {
+    height: auto;
+    min-height: 120px;
+    padding: 8px 10px 14px 14px;
+  }
+
+  .task-card h3 {
+    font-size: 24px;
+    line-height: 24px;
+  }
+
+  .task-card p {
+    font-size: 16px;
+    line-height: 16px;
+  }
+}
+
+@media (max-width: 479px) {
+  .task-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px 12px 16px 16px;
+  }
+
+  .task-card__badge {
+    width: 68px;
+    font-size: 18px;
+  }
+
+  .task-card h3 {
+    font-size: 24px;
+    line-height: 24px;
+  }
+
+  .task-card p {
+    font-size: 16px;
+    line-height: 16px;
+  }
+}

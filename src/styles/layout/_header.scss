@@ -1,0 +1,259 @@
+@use "../utils/variables" as *;
+
+.topbar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  min-height: 80px;
+  padding: 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  color: $color-white;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.topbar__burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.topbar__burger span {
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  background: #fdfdfd;
+  border-radius: 999px;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.topbar__burger span:nth-child(1) {
+  transform: translateY(-7px);
+}
+
+.topbar__burger span:nth-child(3) {
+  transform: translateY(7px);
+}
+
+.topbar__burger.is-open span:nth-child(1) {
+  transform: rotate(45deg);
+}
+
+.topbar__burger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.topbar__burger.is-open span:nth-child(3) {
+  transform: rotate(-45deg);
+}
+
+.brand__logo {
+  font-size: 44px;
+  line-height: 44px;
+}
+
+.brand__mark {
+  color: $color-white;
+  font-family: 'Kelly Slab', Georgia, serif;
+  font-size: 17px;
+  font-weight: 400;
+  display: inline-block;
+  letter-spacing: 0;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  margin-left: -6px;
+}
+
+.topbar__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.topbar__link,
+.topbar__locale {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 167px;
+  min-height: 48px;
+  padding: 0 12px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 20px;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+}
+
+.topbar__link {
+  cursor: pointer;
+}
+
+.topbar__locale {
+  min-width: 44px;
+  gap: 6px;
+}
+
+.topbar__link.is-highlighted {
+  border-radius: 999px;
+  color: $color-white;
+  background: linear-gradient(90deg, $color-accent-gradient-start, $color-accent-gradient-end);
+}
+
+.topbar__link.is-active {
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 999px;
+}
+
+.locale-switcher {
+  position: relative;
+}
+
+.topbar__locale-chevron {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.locale-switcher__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 120px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(31, 33, 39, 0.98);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+}
+
+.locale-switcher__item {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.locale-switcher__item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 1279px) {
+  .topbar__link,
+  .topbar__locale {
+    min-width: 132px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .topbar {
+    grid-template-columns: 44px 1fr auto;
+    justify-items: stretch;
+    gap: 14px;
+    padding-top: 8px;
+    position: relative;
+  }
+
+  .topbar__burger {
+    position: relative;
+    display: inline-flex;
+    justify-self: start;
+  }
+
+  .brand {
+    justify-self: center;
+  }
+
+  .topbar__nav {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    z-index: 10;
+    display: none;
+    width: min(280px, calc(100vw - 40px));
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    background: rgba(30, 32, 37, 0.98);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+  }
+
+  .topbar__nav.is-open {
+    display: flex;
+  }
+
+  .topbar__link,
+  .topbar__locale {
+    min-width: 100%;
+    min-height: 44px;
+    font-size: 17px;
+  }
+
+  .locale-switcher {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 767px) {
+  .brand__logo {
+    font-size: 38px;
+    line-height: 38px;
+  }
+
+  .topbar__nav {
+    gap: 8px;
+  }
+
+  .topbar__link,
+  .topbar__locale {
+    min-width: 100%;
+    padding-inline: 10px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 479px) {
+  .topbar {
+    gap: 12px;
+  }
+
+  .brand__logo {
+    font-size: 34px;
+    line-height: 34px;
+  }
+
+  .brand__mark {
+    font-size: 14px;
+  }
+
+  .topbar__link,
+  .topbar__locale {
+    font-size: 15px;
+  }
+}

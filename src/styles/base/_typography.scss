@@ -1,0 +1,44 @@
+@use "../utils/variables" as *;
+@use "../utils/mixins" as *;
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 8px;
+  color: #ff4366;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.page-title h1,
+.account-page__headline h2,
+.brand__logo,
+.win-popup__card h3,
+.landing-hero__content h2 {
+  @include display-font;
+}
+
+.wheel-intro h3,
+.invite-card h3,
+.task-card h3,
+.landing-block__header h3,
+.footer__column h2,
+.landing-hero h2 {
+  @include ui-font;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.wheel-intro p,
+.invite-card p,
+.task-card p,
+.landing-hero p,
+.landing-block__header p,
+.roulette__caption,
+.footer li,
+.wheel-note {
+  margin: 0;
+  color: $color-text-muted;
+  font-size: 1rem;
+  line-height: 1.25;
+}

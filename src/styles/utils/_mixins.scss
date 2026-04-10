@@ -1,0 +1,22 @@
+@use "./variables" as *;
+
+@mixin panel {
+  border: 1px solid $color-border;
+  background: $color-panel-bg;
+}
+
+@mixin flex-center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin display-font {
+  font-family: $font-display;
+  font-weight: 400;
+}
+
+@mixin ui-font($weight: 400) {
+  font-family: $font-ui;
+  font-weight: $weight;
+}

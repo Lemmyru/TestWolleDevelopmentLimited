@@ -1,0 +1,36 @@
+@use "./variables" as *;
+@use "./mixins" as *;
+
+.primary-action,
+.secondary-action,
+.task-card__button,
+.invite-card__button,
+.support-pill {
+  @include flex-center;
+  gap: 8px;
+  min-height: 22px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  color: $color-white;
+  font-size: 0.72rem;
+  font-family: $font-system;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.primary-action {
+  background: linear-gradient(90deg, $color-accent-gradient-start, $color-accent-gradient-end);
+}
+
+.primary-action--wide {
+  width: 527px;
+  min-height: 40px;
+  border-radius: 40px;
+}
+
+.secondary-action,
+.support-pill {
+  background: rgba(255, 255, 255, 0.08);
+}
